@@ -3,6 +3,7 @@ package com.poly.sof309;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -15,14 +16,17 @@ public class TestListener implements ITestListener {
     public void onTestFailure(ITestResult result) {
         System.out.println("Test case bị lỗi: " + result.getName() + " -> Đang tiến hành chụp ảnh màn hình...");
         try {
-            // Chụp ảnh màn hình khi test fail và lưu vào thư mục screenshots/
-            // (Đảm bảo project của bạn có cách lấy driver tương ứng, ví dụ qua DriverManager)
-            // TakesScreenshot ts = (TakesScreenshot) DriverManager.getDriver();
-            // File src = ts.getScreenshotAs(OutputType.FILE);
-            // File dest = new File("screenshots/" + result.getName() + "_" + System.currentTimeMillis() + ".png");
-            // FileUtils.copyFile(src, dest);
-            // System.out.println("Đã lưu ảnh tại: " + dest.getAbsolutePath());
+            WebDriver driver = DriverManager.getDriver();
+            if (driver != null) {
+                File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+                File dest = new File("screenshots/" + result.getName() + "_" + System.currentTimeMillis() + ".png");
+                FileUtils.copyFile(src, dest);
+                System.out.println("Đã lưu ảnh lỗi tại: " + dest.getAbsolutePath());
+            } else {
+                System.out.println("Không thể chụp ảnh vì WebDriver đang null!");
+            }
         } catch (Exception e) {
+            System.out.println("Lỗi khi chụp màn hình: " + e.getMessage());
             e.printStackTrace();
         }
     }
