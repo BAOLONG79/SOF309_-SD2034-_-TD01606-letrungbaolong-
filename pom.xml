@@ -50,7 +50,7 @@
             <version>0.4</version>
         </dependency>
 
-        <!-- JUnit 5 API (Dùng cho test Tuần 3) -->
+        <!-- JUnit 5 API -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
@@ -58,7 +58,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- JUnit 5 Params (Hỗ trợ @ParameterizedTest và @CsvSource) -->
+        <!-- JUnit 5 Params -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-params</artifactId>
@@ -66,7 +66,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- TestNG (Dùng cho test Tuần 4) -->
+        <!-- TestNG -->
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
@@ -74,7 +74,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Commons IO (Hỗ trợ lưu ảnh chụp màn hình cho TestListener) -->
+        <!-- Commons IO -->
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
@@ -82,7 +82,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Selenium Java (Phục vụ cho phần Test UI) -->
+        <!-- Selenium Java -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
@@ -109,7 +109,7 @@
         <version>3.4.0</version>
       </plugin>
 
-      <!-- Maven Surefire Plugin (Cho phép chạy Unit Test) -->
+      <!-- Maven Surefire Plugin (Đã bỏ suiteXmlFile để chạy lại JUnit 15 tests) -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
@@ -136,4 +136,33 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- Profile chạy TestNG + Selenium UI Suite (mvn test -Pui-test) -->
+    <profile>
+      <id>ui-test</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.2.5</version>
+            <dependencies>
+              <dependency>
+                <groupId>org.apache.maven.surefire</groupId>
+                <artifactId>surefire-testng</artifactId>
+                <version>3.2.5</version>
+              </dependency>
+            </dependencies>
+            <configuration>
+              <useManifestOnlyJar>false</useManifestOnlyJar>
+              <suiteXmlFiles>
+                <suiteXmlFile>testng.xml</suiteXmlFile>
+              </suiteXmlFiles>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
