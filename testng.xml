@@ -4,7 +4,6 @@
     
     <!-- Đăng ký TestListener để tự động chụp ảnh khi fail -->
     <listeners>
-        <listener class-name="com.poly.sof309.ui.tests.TestListener"/>
         <listener class-name="com.poly.sof309.TestListener"/>
     </listeners>
 
